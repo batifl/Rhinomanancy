@@ -1,4 +1,11 @@
-
+<div class="eyebrow" style="color:#5b8cff; font-size:15px; font-weight:700; letter-spacing:0.06em; margin-bottom:10px;">
+  2027 정미년 신년운세
+</div>
+<h1>비인강 점술(鼻腔占卜) 판독기</h1>
+<div class="sub">회전 궤적 · 휴지 지형 · 특이사항 · 영물 형상 투시</div>
+<div class="how-to" style="font-size:12px; color:#98a0b5; line-height:1.55; margin:-14px 0 22px;">
+  점보는 법: 휴지 끝을 말아 콧속에 살짝 돌린 뒤 꺼내어 모양·특이사항을 보고 아래 4단계를 고르세요.
+</div>
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
