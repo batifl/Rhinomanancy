@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>비인강 점술 (鼻腔占卜) — 코 풀고 보는 2027년 운세 판독기</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Gowun Batang (엄근진한 오컬트 명조체) & Noto Sans KR -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Gowun Batang"', 'serif'],
+                        sans: ['"Noto Sans KR"', 'sans-serif'],
+                    },
+                    colors: {
+                        occult: {
+                            bg: '#06080f',
+                            card: '#0f1320',
+                            gold: '#d4af37',
+                            goldDim: '#8c7223',
+                            crimson: '#c92a2a',
+                            crimsonGlow: '#ff2e2e',
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'glow-ssr': 'glowSsr 1.5s ease-in-out infinite alternate',
+                    },
+                    keyframes: {
+                        glowSsr: {
+                            '0%': { boxShadow: '0 0 15px rgba(255, 46, 46, 0.4), inset 0 0 15px rgba(212, 175, 55, 0.3)' },
+                            '100%': { boxShadow: '0 0 35px rgba(255, 46, 46, 0.85), inset 0 0 25px rgba(212, 175, 55, 0.6)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #06080f;
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 50% 100%, rgba(201, 42, 42, 0.06) 0%, transparent 50%);
+            color: #e5e7eb;
+            overflow-x: hidden;
+        }
+
+        /* 커스텀 라디오/체크 카드 선택 효과 */
+        .option-card input:checked + .option-box {
+            border-color: #d4af37;
+            background-color: rgba(212, 175, 55, 0.12);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.2);
+        }
+        .option-card.ssr-option input:checked + .option-box {
+            border-color: #ff2e2e;
+            background-color: rgba(201, 42, 42, 0.18);
+            box-shadow: 0 0 18px rgba(255, 46, 46, 0.35);
+        }
+
+        /* 부적 테두리 패턴 */
+        .talisman-border {
+            border: 2px solid #d4af37;
+            position: relative;
+        }
+        .talisman-border::before {
+            content: '';
+            position: absolute;
+            inset: 5px;
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            pointer-events: none;
+            border-radius: inherit;
+        }
+
+        /* SSR 폭죽 캔버스 */
+        #confettiCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+        }
+    </style>
+</head>
+<body class="font-sans min-h-screen flex flex-col items-center justify-center p-4 sm:p-6">
+
+    <!-- SSR 연출용 캔버스 -->
+    <canvas id="confettiCanvas"></canvas>
+
+    <!-- 토스트 알림창 (alert 대체) -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-occult-gold text-black font-bold px-6 py-3 rounded-full shadow-2xl opacity-0 pointer-events-none transition-all duration-300 z-50 text-sm">
+        신탁이 클립보드에 봉인되었습니다.
+    </div>
+
+    <!-- 메인 컨테이너 -->
+    <main class="w-full max-w-lg mx-auto">
+        
+        <!-- 헤더 -->
+        <header class="text-center mb-8 mt-4">
+            <div class="inline-block border border-occult-gold/40 bg-occult-card/80 px-4 py-1 rounded-full text-xs tracking-[0.25em] text-occult-gold mb-3 font-serif">
+                ✦ 2027 정식 비전서 ✦
+            </div>
+            <h1 class="font-serif text-3xl sm:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-b from-[#f3e5ab] via-occult-gold to-[#9c7c1f] tracking-wider drop-shadow-sm">
+                비인강 점술 (鼻腔占卜)
+            </h1>
+            <p class="text-gray-400 text-sm mt-2 tracking-wide">
+                코 풀고 보는 2027년 운세 판독기
+            </p>
+        </header>
+
+        <!-- 입력 폼 섹션 -->
+        <section id="formSection" class="bg-occult-card/90 backdrop-blur-md border border-occult-gold/30 rounded-2xl p-5 sm:p-7 shadow-2xl space-y-7">
+            
+            <!-- 1단계: 콧구멍 선택 -->
+            <div>
+                <h2 class="font-serif text-lg text-occult-gold mb-3 flex items-center gap-2">
+                    <span class="bg-occult-gold/20 text-occult-gold text-xs px-2 py-0.5 rounded font-sans">壹</span>
+                    어느 콧구멍을 탐색하였는가?
+                </h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <label class="option-card cursor-pointer">
+                        <input type="radio" name="nostril" value="left" class="sr-only" checked>
+                        <div class="option-box border border-gray-700 bg-gray-900/60 rounded-xl p-3.5 transition-all hover:border-gray-500">
+                            <div class="font-bold text-gray-100 text-sm">왼쪽 콧구멍 (左)</div>
+                            <div class="text-xs text-gray-400 mt-1">과거의 잔재 · 속마음 · 인간관계</div>
+                        </div>
+                    </label>
+                    <label class="option-card cursor-pointer">
+                        <input type="radio" name="nostril" value="right" class="sr-only">
+                        <div class="option-box border border-gray-700 bg-gray-900/60 rounded-xl p-3.5 transition-all hover:border-gray-500">
+                            <div class="font-bold text-gray-100 text-sm">오른쪽 콧구멍 (右)</div>
+                            <div class="text-xs text-gray-400 mt-1">다가올 변수 · 외부 시선 · 금전/실행</div>
+                        </div>
+                    </label>
+                </div>
+            </div>
+
+            <!-- 2단계: 회전 방향 & 횟수 -->
+            <div>
+                <h2 class="font-serif text-lg text-occult-gold mb-3 flex items-center gap-2">
+                    <span class="bg-occult-gold/20 text-occult-gold text-xs px-2 py-0.5 rounded font-sans">貳</span>
+                    회전 방향과 횟수 (의지의 궤적)
+                </h2>
+                <div class="grid grid-cols-2 gap-3 mb-3">
+                    <label class="option-card cursor-pointer">
+                        <input type="radio" name="direction" value="ccw" class="sr-only" checked>
+                        <div class="option-box border border-gray-700 bg-gray-900/60 rounded-xl p-3 text-center transition-all hover:border-gray-500">
+                            <div class="font-bold text-gray-100 text-sm">좌회전 (반시계)</div>
+                            <div class="text-[11px] text-gray-400 mt-0.5">되감기 · 회수</div>
+                        </div>
+                    </label>
+                    <label class="option-card cursor-pointer">
+                        <input type="radio" name="direction" value="cw" class="sr-only">
+                        <div class="option-box border border-gray-700 bg-gray-900/60 rounded-xl p-3 text-center transition-all hover:border-gray-500">
+                            <div class="font-bold text-gray-100 text-sm">우회전 (시계)</div>
+                            <div class="text-[11px] text-gray-400 mt-0.5">전진 · 개입</div>
+                        </div>
+                    </label>
+                </div>
+                <div class="grid grid-cols-3 gap-2">
+                    <label class="option-card cursor-pointer">
+                        <input type="radio" name="turns" value="1" class="sr-only">
+                        <div class="option-box border border-gray-700 bg-gray-900/60 rounded-xl py-2.5 px-2 text-center text-xs sm:text-sm font-medium transition-all">1바퀴</div>
+                    </label>
+                    <label class="option-card cursor-pointer">
+                        <input type="radio" name="turns" value="2-3" class="sr-only" checked>
+                        <div class="option-box border border-gray-700 bg-gray-900/60 rounded-xl py-2.5 px-2 text-center text-xs sm:text-sm font-medium transition-all">2~3바퀴</div>
+                    </label>
+                    <label class="option-card cursor-pointer">
+                        <input type="radio" name="turns" value="4+" class="sr-only">
+                        <div class="option-box border border-gray-700 bg-gray-900/60 rounded-xl py-2.5 px-2 text-center text-xs sm:text-sm font-medium transition-all">4바퀴 이상</div>
+                    </label>
+                </div>
+            </div>
+
+            <!-- 3단계: 빼낸 휴지의 형상 -->
+            <div>
+                <h2 class="font-serif text-lg text-occult-gold mb-3 flex items-center gap-2">
+                    <span class="bg-occult-gold/20 text-occult-gold text-xs px-2 py-0.5 rounded font-sans">參</span>
+                    빼낸 휴지의 형상 (예언의 지형도)
+                </h2>
+                <div class="space-y-2.5">
+                    <label class="option-card cursor-pointer block">
+                        <input type="radio" name="shape" value="R" class="sr-only" checked>
+                        <div class="option-box border border-gray-700 bg-gray-900/60 rounded-xl p-3 flex justify-between items-center transition-all hover:border-gray-500">
+                            <span class="text-sm text-gray-200">말끔하게 말린 원기둥형</span>
+                            <span class="text-xs font-bold text-blue-400 bg-blue-950/60 border border-blue-800 px-2 py-0.5 rounded">[R]</span>
+                        </div>
+                    </label>
+                    <label class="option-card cursor-pointer block">
+                        <input type="radio" name="shape" value="N" class="sr-only">
+                        <div class="option-box border border-gray-700 bg-gray-900/60 rounded-xl p-3 flex justify-between items-center transition-all hover:border-gray-500">
+                            <span class="text-sm text-gray-200">끝이 찢어지거나 너덜너덜함</span>
+                            <span class="text-xs font-bold text-green-400 bg-green-950/60 border border-green-800 px-2 py-0.5 rounded">[N]</span>
+                        </div>
+                    </label>
+                    <label class="option-card cursor-pointer block">
+                        <input type="radio" name="shape" value="C" class="sr-only">
+                        <div class="option-box border border-gray-700 bg-gray-900/60 rounded-xl p-3 flex justify-between items-center transition-all hover:border-gray-500">
+                            <span class="text-sm text-gray-200">휴지가 찢어져 콧속에 조각이 남음</span>
+                            <span class="text-xs font-bold text-yellow-400 bg-yellow-950/60 border border-yellow-800 px-2 py-0.5 rounded">[C]</span>
+                        </div>
+                    </label>
+                    <label class="option-card cursor-pointer block">
+                        <input type="radio" name="shape" value="F" class="sr-only">
+                        <div class="option-box border border-gray-700 bg-gray-900/60 rounded-xl p-3 flex justify-between items-center transition-all hover:border-gray-500">
+                            <span class="text-sm text-gray-200">물기만 가득해 형체 붕괴</span>
+                            <span class="text-xs font-bold text-gray-400 bg-gray-800 border border-gray-600 px-2 py-0.5 rounded">[F]</span>
+                        </div>
+                    </label>
+                </div>
+            </div>
+
+            <!-- 4단계: 특이사항 (히든 판정) -->
+            <div>
+                <h2 class="font-serif text-lg text-occult-gold mb-3 flex items-center gap-2">
+                    <span class="bg-occult-crimson/30 text-red-400 text-xs px-2 py-0.5 rounded font-sans">肆</span>
+                    특이사항 (히든 계시 판정)
+                </h2>
+                <div class="space-y-2.5">
+                    <label class="option-card cursor-pointer block">
+                        <input type="radio" name="special" value="none" class="sr-only" checked>
+                        <div class="option-box border border-gray-700 bg-gray-900/60 rounded-xl p-3 text-sm text-gray-300 transition-all hover:border-gray-500">
+                            없음 (일반 판정으로 진행)
+                        </div>
+                    </label>
+                    <label class="option-card cursor-pointer block">
+                        <input type="radio" name="special" value="SR" class="sr-only">
+                        <div class="option-box border border-gray-700 bg-gray-900/60 rounded-xl p-3 flex justify-between items-center transition-all hover:border-gray-500">
+                            <span class="text-sm text-gray-100">콧털 한 가닥이 뽑혀 나옴</span>
+                            <span class="text-xs font-bold text-purple-300 bg-purple-950/70 border border-purple-600 px-2 py-0.5 rounded">[SR]</span>
+                        </div>
+                    </label>
+                    <label class="option-card ssr-option cursor-pointer block">
+                        <input type="radio" name="special" value="SSR" class="sr-only">
+                        <div class="option-box border border-red-900/80 bg-red-950/20 rounded-xl p-3 flex justify-between items-center transition-all hover:border-red-600">
+                            <span class="text-sm font-bold text-red-300">붉은 기운 / 코피가 비침 (강제 승격!)</span>
+                            <span class="text-xs font-bold text-red-200 bg-red-700/80 border border-red-400 px-2 py-0.5 rounded animate-pulse">[SSR]</span>
+                        </div>
+                    </label>
+                </div>
+            </div>
+
+            <!-- 실행 버튼 -->
+            <button id="revealBtn" class="w-full py-4 rounded-xl font-serif font-bold text-lg tracking-widest bg-gradient-to-r from-[#9c7c1f] via-occult-gold to-[#9c7c1f] text-black shadow-lg hover:brightness-110 active:scale-[0.98] transition-all cursor-pointer">
+                신탁 받기 (점괘 판독)
+            </button>
+        </section>
+
+        <!-- 결과 부적 카드 섹션 (초기 숨김) -->
+        <section id="resultSection" class="hidden">
+            <div id="talismanCard" class="talisman-border bg-[#0b0e18] rounded-2xl p-6 sm:p-8 text-center shadow-2xl">
+                
+                <div class="text-xs tracking-[0.35em] text-occult-gold/70 font-serif mb-2">鼻 腔 占 卜</div>
+                
+                <!-- 등급 배지 -->
+                <div id="resGradeBadge" class="inline-block px-5 py-1.5 rounded-full text-2xl sm:text-3xl font-black tracking-widest mb-3 border">
+                    [SSR]
+                </div>
+
+                <!-- 등급 명칭 -->
+                <h3 id="resTitle" class="font-serif text-2xl sm:text-3xl font-bold mb-4">
+                    적화(赤化)의 계시
+                </h3>
+
+                <!-- 상황 해석 -->
+                <div class="bg-gray-900/70 border border-gray-800 rounded-xl p-3.5 mb-5 text-xs sm:text-sm text-gray-300 leading-relaxed text-left">
+                    <span class="text-occult-gold font-bold block mb-1">▸ 궤적 판독:</span>
+                    <span id="resContext"></span>
+                </div>
+
+                <!-- 메인 점괘 문구 -->
+                <p id="resMessage" class="font-serif text-base sm:text-lg text-gray-100 leading-loose mb-6 px-1">
+                    <!-- JS로 채워짐 -->
+                </p>
+
+                <!-- 행운 아이템 & 금기 사항 -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left mb-7">
+                    <div class="bg-occult-gold/10 border border-occult-gold/30 rounded-xl p-3">
+                        <div class="text-[11px] text-occult-gold font-bold mb-1">✦ 오늘의 행운 아이템</div>
+                        <div id="resItem" class="text-sm text-gray-100 font-medium"></div>
+                    </div>
+                    <div class="bg-red-950/30 border border-red-800/40 rounded-xl p-3">
+                        <div class="text-[11px] text-red-400 font-bold mb-1">✕ 오늘의 금기 사항</div>
+                        <div id="resTaboo" class="text-sm text-gray-100 font-medium"></div>
+                    </div>
+                </div>
+
+                <!-- 버튼 그룹 -->
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <button id="copyBtn" class="flex-1 py-3 rounded-xl font-bold text-sm bg-occult-gold text-black hover:brightness-110 active:scale-[0.98] transition-all cursor-pointer">
+                        결과 문구 복사하기
+                    </button>
+                    <button id="retryBtn" class="flex-1 py-3 rounded-xl font-bold text-sm border border-occult-gold/50 text-occult-gold hover:bg-occult-gold/10 active:scale-[0.98] transition-all cursor-pointer">
+                        다시 점치기
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 하단 필수 경고문 -->
+        <footer class="mt-8 mb-6 text-center px-2">
+            <p class="text-[11px] leading-relaxed text-gray-500">
+                본 점술은 의학적·과학적 근거가 전혀 없으며, 적화(SSR)를 노리고 무리하게 콧구멍을 후비다 생긴 비염 악화 및 코피에 대해 본 교단은 일절 책임지지 않습니다. 의식 중 재채기 발생 시 즉시 무효.
+            </p>
+        </footer>
+
+    </main>
+
+    <script>
+        // 점괘 데이터베이스
+        const ORACLES = {
+            SSR: {
+                badge: '[SSR]',
+                title: '적화(赤化)의 계시',
+                message: '“피를 보았는가? 축하한다. 우주가 네 점막을 제물로 삼아 오늘의 길을 뚫어주었다. 지금 당장 미뤄뒀던 큰일을 지르라. (단, 콧구멍에 휴지 꽂고 진행할 것)”',
+                badgeClass: 'bg-red-700/80 text-yellow-200 border-red-400 shadow-[0_0_20px_rgba(255,46,46,0.7)]',
+                titleClass: 'text-red-400',
+                items: ['지혈용 돌돌 만 휴지', '시원한 이온음료', '철분 영양제 한 알'],
+                taboos: ['인위적으로 코 더 후비기', '재채기 참다가 폭발하기']
+            },
+            SR: {
+                badge: '[SR]',
+                title: '흑모(黑毛)의 현현',
+                message: '“검고 굵은 기운이 휴지에 감겨 나왔다. 오늘 너를 붙잡던 애매한 인연이나 찝찝한 고민 하나가 억지로 끊어질 징조. 쿨하게 놓아주고, 뽑힌 콧털은 미련 없이 쓰레기통에 봉인하라.”',
+                badgeClass: 'bg-purple-900/80 text-purple-200 border-purple-400 shadow-[0_0_15px_rgba(168,85,247,0.4)]',
+                titleClass: 'text-purple-300',
+                items: ['콧털 봉인용 미니 지퍼백', '손톱깎이', '시원한 쿨링 물티슈'],
+                taboos: ['뽑힌 콧털 길이 자로 재보기', '전 연인 SNS 몰래 염탐']
+            },
+            R: {
+                badge: '[R]',
+                title: '원통의 질서',
+                message: '“형체가 완벽하다. 오늘 하루는 감정 낭비 없이 기계처럼 깔끔하게 정리되는 날. 할 일만 딱 끝내고 일찍 누워라.”',
+                badgeClass: 'bg-blue-900/70 text-blue-200 border-blue-400',
+                titleClass: 'text-blue-300',
+                items: ['미지근한 물 한 잔', '각 잡힌 새 곽티슈', '심플한 메모지'],
+                taboos: ['쓸데없는 회식 2차 따라가기', '새벽 감성 카톡 전송']
+            },
+            N: {
+                badge: '[N]',
+                title: '파열의 전조',
+                message: '“지형이 거칠다. 오늘 네 입에서 나가는 말이나 손가락이 치는 카톡 중 하나가 사달을 낼 수 있다. 대답하기 전에 심호흡 한 번, 콧속도 한 번 점검하고 말하라.”',
+                badgeClass: 'bg-green-900/70 text-green-200 border-green-400',
+                titleClass: 'text-green-300',
+                items: ['보습용 립밤', '노이즈 캔슬링 이어폰', '침묵의 마스크'],
+                taboos: ['단톡방에 급발진 발언', '지각 변명 길게 늘여 쓰기']
+            },
+            C: {
+                badge: '[C]',
+                title: '잔류물의 저주',
+                message: '“매듭을 짓지 못했다. 오늘 끝낸 줄 알았던 일에 찜찜한 뒷말이 남거나, 사소한 물건을 두고 나올 상. 현관문 닫기 전에 가스불과 지갑, 그리고 콧구멍 내부를 재확인하라.”',
+                badgeClass: 'bg-yellow-900/70 text-yellow-200 border-yellow-400',
+                titleClass: 'text-yellow-300',
+                items: ['면봉 2개', '포켓 거울', '충전된 보조배터리'],
+                taboos: ['퇴근 직전 임시저장 안 누르기', '버스/지하철에서 이어폰 한쪽 빼놓기']
+            },
+            F: {
+                badge: '[F]',
+                title: '수몰의 징조',
+                message: '“내면의 습도가 너무 높다. 억지로 애써봤자 휴지처럼 흐물흐물해지는 날이니, 중요한 결정은 내일로 미루고 오늘은 그냥 멍 때리며 건조의 시간을 가져라.”',
+                badgeClass: 'bg-gray-800 text-gray-300 border-gray-500',
+                titleClass: 'text-gray-300',
+                items: ['가습기 (혹은 제습기)', '따뜻한 생강차', '두툼한 수면양말'],
+                taboos: ['오늘 안에 인생 계획 세우기', '찬바람 맞으며 아이스 아메리카노 원샷']
+            }
+        };
+
+        const CONTEXT_TEXT = {
+            nostril: {
+                left: '왼쪽 콧구멍(과거·인간관계)',
+                right: '오른쪽 콧구멍(미래·금전/실행)'
+            },
+            direction: {
+                ccw: '반시계 방향(되감기·회수)',
+                cw: '시계 방향(전진·개입)'
+            },
+            turns: {
+                '1': '1바퀴(단순 확인, 아직 판이 안 깔림)',
+                '2-3': '2~3바퀴(적당한 개입, 상황 정리 가능)',
+                '4+': '4바퀴 이상(과잉 집착, 괜히 건드려 일을 키우는 상)'
+            }
+        };
+
+        let lastCopyText = '';
+
+        // 요소 참조
+        const formSection = document.getElementById('formSection');
+        const resultSection = document.getElementById('resultSection');
+        const talismanCard = document.getElementById('talismanCard');
+        const revealBtn = document.getElementById('revealBtn');
+        const retryBtn = document.getElementById('retryBtn');
+        const copyBtn = document.getElementById('copyBtn');
+        const toast = document.getElementById('toast');
+
+        // 랜덤 선택 유틸
+        const pickRandom = (arr) => arr[Math.floor(Math.random() * arr.length)];
+
+        // 판독 버튼 클릭
+        revealBtn.addEventListener('click', () => {
+            const nostril = document.querySelector('input[name="nostril"]:checked').value;
+            const direction = document.querySelector('input[name="direction"]:checked').value;
+            const turns = document.querySelector('input[name="turns"]:checked').value;
+            const shape = document.querySelector('input[name="shape"]:checked').value;
+            const special = document.querySelector('input[name="special"]:checked').value;
+
+            // 우선순위: SSR(코피) > SR(콧털) > 휴지 형상
+            let grade = shape;
+            if (special === 'SR') grade = 'SR';
+            if (special === 'SSR') grade = 'SSR';
+
+            const data = ORACLES[grade];
+            const luckyItem = pickRandom(data.items);
+            const taboo = pickRandom(data.taboos);
+            const contextSummary = `${CONTEXT_TEXT.nostril[nostril]}에서 ${CONTEXT_TEXT.direction[direction]}으로 ${CONTEXT_TEXT.turns[turns]}.`;
+
+            // DOM 업데이트
+            const badgeEl = document.getElementById('resGradeBadge');
+            badgeEl.textContent = data.badge;
+            badgeEl.className = `inline-block px-5 py-1.5 rounded-full text-2xl sm:text-3xl font-black tracking-widest mb-3 border ${data.badgeClass}`;
+
+            const titleEl = document.getElementById('resTitle');
+            titleEl.textContent = data.title;
+            titleEl.className = `font-serif text-2xl sm:text-3xl font-bold mb-4 ${data.titleClass}`;
+
+            document.getElementById('resContext').textContent = 
+                grade === 'SSR' 
+                    ? `앞선 모든 조건(${contextSummary})은 출혈 앞에 무효화되었으며, 즉시 최상위 초대박 럭키로 승격되었다.` 
+                    : contextSummary;
+
+            document.getElementById('resMessage').textContent = data.message;
+            document.getElementById('resItem').textContent = luckyItem;
+            document.getElementById('resTaboo').textContent = taboo;
+
+            // SSR 특수 연출
+            if (grade === 'SSR') {
+                talismanCard.classList.add('animate-glow-ssr');
+                talismanCard.style.borderColor = '#ff2e2e';
+                launchConfetti();
+            } else {
+                talismanCard.classList.remove('animate-glow-ssr');
+                talismanCard.style.borderColor = '#d4af37';
+            }
+
+            // 복사할 텍스트 준비
+            lastCopyText = `[비인강 점술(鼻腔占卜) 판독 결과]\n등급: ${data.badge} ${data.title}\n점괘: ${data.message}\n행운 아이템: ${luckyItem}\n금기 사항: ${taboo}\n※ 재채기 발생 시 즉시 무효`;
+
+            // 화면 전환
+            formSection.classList.add('hidden');
+            resultSection.classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // 다시 점치기
+        retryBtn.addEventListener('click', () => {
+            resultSection.classList.add('hidden');
+            formSection.classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // 클립보드 복사 (iFrame 호환)
+        copyBtn.addEventListener('click', () => {
+            const temp = document.createElement('textarea');
+            temp.value = lastCopyText;
+            document.body.appendChild(temp);
+            temp.select();
+            try {
+                document.execCommand('copy');
+                showToast('신탁 문구가 복사되었습니다.');
+            } catch (e) {
+                showToast('복사에 실패했습니다.');
+            }
+            document.body.removeChild(temp);
+        });
+
+        function showToast(msg) {
+            toast.textContent = msg;
+            toast.classList.remove('opacity-0', 'pointer-events-none');
+            toast.classList.add('opacity-100');
+            setTimeout(() => {
+                toast.classList.remove('opacity-100');
+                toast.classList.add('opacity-0', 'pointer-events-none');
+            }, 2200);
+        }
+
+        // SSR 폭죽 파티클 연출
+        const canvas = document.getElementById('confettiCanvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let animId = null;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function launchConfetti() {
+            particles = [];
+            const colors = ['#ff2e2e', '#d4af37', '#fff3bf', '#c92a2a', '#ffffff'];
+            for (let i = 0; i < 120; i++) {
+                particles.push({
+                    x: canvas.width / 2,
+                    y: canvas.height / 2,
+                    vx: (Math.random() - 0.5) * 14,
+                    vy: (Math.random() - 0.7) * 16,
+                    size: Math.random() * 7 + 4,
+                    color: pickRandom(colors),
+                    alpha: 1,
+                    gravity: 0.28,
+                    rotation: Math.random() * 360,
+                    rotSpeed: (Math.random() - 0.5) * 10
+                });
+            }
+            if (animId) cancelAnimationFrame(animId);
+            animateConfetti();
+        }
+
+        function animateConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            let alive = false;
+            particles.forEach(p => {
+                if (p.alpha <= 0) return;
+                alive = true;
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += p.gravity;
+                p.alpha -= 0.012;
+                p.rotation += p.rotSpeed;
+
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, p.alpha);
+                ctx.translate(p.x, p.y);
+                ctx.rotate((p.rotation * Math.PI) / 180);
+                ctx.fillStyle = p.color;
+                ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+                ctx.restore();
+            });
+            if (alive) {
+                animId = requestAnimationFrame(animateConfetti);
+            } else {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+            }
+        }
+    </script>
+</body>
+</html>
