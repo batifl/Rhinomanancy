@@ -93,7 +93,7 @@
       <div class="oracle" id="oracle"></div>
       <div class="meta" id="meta"></div>
       <div class="rx-box">
-        <div class="rx-title">오늘의 처방템 (클릭 시 쿠팡 이동)</div>
+        <div class="rx-title">오늘의 처방템(클릭)</div>
         <div class="rx-links" id="rx-links"></div>
         <div class="disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</div>
       </div>
@@ -108,11 +108,11 @@
         items: ['점막 진정 가습기', '피지컬 회복 포카리', '등짝 지지는 전기매트', '주머니 속 불씨 핫팩', '결계용 난방텐트'],
         taboos: ['인위적으로 코 더 후비기', '재채기 참다가 폭발하기'],
         links: [
-          { label: '점막 구원 가습기 💧', url: 'https://link.coupang.com/a/jW1l74E9tc' },
-          { label: '전해질 수혈 포카리 ⚡', url: 'https://link.coupang.com/a/jW33wlZDCS' },
-          { label: '허리 지짐 전기매트 🔥', url: 'https://link.coupang.com/a/jW3T7cFkUS' },
-          { label: '휴대용 결계 핫팩 ♨️', url: 'https://link.coupang.com/a/jW3M5UvLQO' },
-          { label: '동굴 사수 난방텐트 ⛺', url: 'https://link.coupang.com/a/jW3Qot3kPY' }
+          { label: '점막 구원 💧', url: 'https://link.coupang.com/a/jW1l74E9tc' },
+          { label: '전해질 수혈 ⚡', url: 'https://link.coupang.com/a/jW33wlZDCS' },
+          { label: '허리 지짐 🔥', url: 'https://link.coupang.com/a/jW3T7cFkUS' },
+          { label: '휴대용 결계 ♨️', url: 'https://link.coupang.com/a/jW3M5UvLQO' },
+          { label: '동굴 사수 ⛺', url: 'https://link.coupang.com/a/jW3Qot3kPY' }
         ]
       },
       SR: {
@@ -121,11 +121,11 @@
         items: ['업보 봉인 쓰레기통', '잔재 회수 돌돌이', '인연 흡입 청소기', '모근 단두대 손톱깎이', '쿨링 물티슈'],
         taboos: ['뽑힌 콧털 길이 자로 재보기', '전 연인 SNS 몰래 염탐'],
         links: [
-          { label: '업보 봉인 쓰레기통 🗑️', url: 'https://link.coupang.com/a/jW18YPX9WK' },
-          { label: '잔재 회수 돌돌이 🧻', url: 'https://link.coupang.com/a/jW2eaEx41I' },
-          { label: '흑역사 흡입 청소기 🌪️', url: 'https://link.coupang.com/a/jW2hOR1AhE' },
-          { label: '단두대 손톱깎이 ✂️', url: 'https://link.coupang.com/a/jW2kgJZm3M' },
-          { label: '냉각 결계 물티슈 ❄️', url: 'https://link.coupang.com/a/jW2l19dCpw' }
+          { label: '업보 봉인 🗑️', url: 'https://link.coupang.com/a/jW18YPX9WK' },
+          { label: '잔재 회수 🧻', url: 'https://link.coupang.com/a/jW2eaEx41I' },
+          { label: '흑역사 흡입 🌪️', url: 'https://link.coupang.com/a/jW2hOR1AhE' },
+          { label: '단두대 ✂️', url: 'https://link.coupang.com/a/jW2kgJZm3M' },
+          { label: '냉각 결계 ❄️', url: 'https://link.coupang.com/a/jW2l19dCpw' }
         ]
       },
       R: {
@@ -134,11 +134,11 @@
         items: ['미지근한 물 한 잔', '각 잡힌 새 곽티슈', '심플한 일기장', '수면 결계 이불세트', '질서 정돈 수납함'],
         taboos: ['쓸데없는 회식 2차 따라가기', '새벽 감성 카톡 전송'],
         links: [
-          { label: '교양 한 잔 미지근한 물 🥛', url: 'https://link.coupang.com/a/jW2pG5utLo' },
-          { label: '직각 곽티슈 📐', url: 'https://link.coupang.com/a/jW2sEvEahU' },
-          { label: '냉철한 일기장 📓', url: 'https://link.coupang.com/a/jW2y7pdo7g' },
-          { label: '숙면 결계 이불세트 🛏️', url: 'https://link.coupang.com/a/jW2CUk7wNU' },
-          { label: '강제 정렬 수납함 📦', url: 'https://link.coupang.com/a/jW3Eq9rVG8' }
+          { label: '교양 한 잔 🥛', url: 'https://link.coupang.com/a/jW2pG5utLo' },
+          { label: '직각 정렬 📐', url: 'https://link.coupang.com/a/jW2sEvEahU' },
+          { label: '냉철한 습관 📓', url: 'https://link.coupang.com/a/jW2y7pdo7g' },
+          { label: '숙면 결계 🛏️', url: 'https://link.coupang.com/a/jW2CUk7wNU' },
+          { label: '강제 봉인 📦', url: 'https://link.coupang.com/a/jW3Eq9rVG8' }
         ]
       },
       N: {
@@ -148,10 +148,10 @@
         taboos: ['단톡방에 급발진 발언', '지각 변명 길게 늘여 쓰기'],
         links: [
           { label: '갈라짐 방어 수분크림 🧴', url: 'https://link.coupang.com/a/jW2EVs0hSC' },
-          { label: '단톡 차단 이어폰 🎧', url: 'https://link.coupang.com/a/jW2JgxOKbc' },
-          { label: '강제 묵언 마스크팩 🎭', url: 'https://link.coupang.com/a/jW2K0dc3ky' },
-          { label: '오타 방지 핸드크림 ✋', url: 'https://link.coupang.com/a/jW2MOMP5sO' },
-          { label: '방어막 바디크림 🛡️', url: 'https://link.coupang.com/a/jW2QnYoQ0W' }
+          { label: '소음 차단 🎧', url: 'https://link.coupang.com/a/jW2JgxOKbc' },
+          { label: '강제 묵언 🎭', url: 'https://link.coupang.com/a/jW2K0dc3ky' },
+          { label: '오타 방지 ✋', url: 'https://link.coupang.com/a/jW2MOMP5sO' },
+          { label: '최소한의 방어막 🛡️', url: 'https://link.coupang.com/a/jW2QnYoQ0W' }
         ]
       },
       C: {
@@ -161,10 +161,10 @@
         taboos: ['퇴근 직전 임시저장 안 누르기', '버스/지하철에서 이어폰 한쪽 빼놓기'],
         links: [
           { label: '잔털 소탕 코털제거기 ⚙️', url: 'https://link.coupang.com/a/jW2TGcSXnw' },
-          { label: '양심 직시 탁상 거울 🪞', url: 'https://link.coupang.com/a/jW2Xkb8ST6' },
-          { label: '방전 방지 보조배터리 🔋', url: 'https://link.coupang.com/a/jW20PxcxIO' },
-          { label: '야생 화력 가스버너 🔥', url: 'https://link.coupang.com/a/jW286Old12' },
-          { label: '침입 차단 방묘문 🚪', url: 'https://link.coupang.com/a/jW25D2YcJo' }
+          { label: '양심 직시 🪞', url: 'https://link.coupang.com/a/jW2Xkb8ST6' },
+          { label: '방전 방지 🔋', url: 'https://link.coupang.com/a/jW20PxcxIO' },
+          { label: '야생 화력 🔥', url: 'https://link.coupang.com/a/jW286Old12' },
+          { label: '침입 차단 🚪', url: 'https://link.coupang.com/a/jW25D2YcJo' }
         ]
       },
       F: {
@@ -173,11 +173,11 @@
         items: ['습기 강탈 제습기', '홍수 대비 대용량 휴지', '감성 화력 벽난로히터', '속 데우는 생강차', '즉각 건조 전기난로'],
         taboos: ['오늘 안에 인생 계획 세우기', '찬바람 맞으며 아이스 아메리카노 원샷'],
         links: [
-          { label: '습기 강탈 제습기 🏜️', url: 'https://link.coupang.com/a/jW3bTRQ34u' },
-          { label: '홍수 대비 대용량 휴지 🧻', url: 'https://link.coupang.com/a/jW3f0FGig8' },
-          { label: '감성 화력 벽난로히터 🕯️', url: 'https://link.coupang.com/a/jW3luzCU5k' },
-          { label: '해동 부적 생강차 🫚', url: 'https://link.coupang.com/a/jW3r2zWRQy' },
-          { label: '즉각 건조 전기난로 ☀️', url: 'https://link.coupang.com/a/jW3zjcI3wG' }
+          { label: '습기 강탈 🏜️', url: 'https://link.coupang.com/a/jW3bTRQ34u' },
+          { label: '대홍수 대비 🧻', url: 'https://link.coupang.com/a/jW3f0FGig8' },
+          { label: '감성 화력 🕯️', url: 'https://link.coupang.com/a/jW3luzCU5k' },
+          { label: '해동 부적 🫚', url: 'https://link.coupang.com/a/jW3r2zWRQy' },
+          { label: '즉각 건조 ☀️', url: 'https://link.coupang.com/a/jW3zjcI3wG' }
         ]
       }
     };
