@@ -1,46 +1,52 @@
 <html>
 <html lang="ko">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2027 정미년 신년운세 · 비인강 점술 판독기</title>
-  <style>
-    :root {
-      --bg: #08090d; --card: #11131b; --line: #282c3d;
-      --gold: #d9b66a; --crimson: #c93b4b; --text: #eceef4; --muted: #98a0b5;
-      --accent: #5b8cff;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
-      background: radial-gradient(circle at top, #171a26 0%, var(--bg) 65%);
-      color: var(--text); min-height: 100vh; padding: 28px 16px 60px;
-    }
-    .wrap { max-width: 720px; margin: 0 auto; }
-    .eyebrow {
-      color: var(--accent); font-size: 14px; font-weight: 700;
-      letter-spacing: 0.06em; margin-bottom: 8px; white-space: nowrap;
-    }
-    h1 { margin: 0 0 6px; font-size: 26px; color: var(--gold); line-height: 1.25; }
-    .sub { color: var(--muted); font-size: 14px; margin-bottom: 8px; }
-    .how-to { color: var(--muted); font-size: 12px; line-height: 1.55; margin-bottom: 22px; }
-    .panel { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; margin-bottom: 14px; }
-    .step-title { font-size: 13px; color: var(--gold); font-weight: 700; margin-bottom: 10px; }
-    .opts { display: flex; flex-wrap: wrap; gap: 8px; }
-    button.opt { background: #171a24; color: var(--text); border: 1px solid var(--line); border-radius: 999px; padding: 8px 13px; font-size: 13px; cursor: pointer; }
-    button.opt.active { border-color: var(--gold); background: rgba(217, 182, 106, 0.16); color: #fff3d1; }
-    .run-btn { width: 100%; padding: 14px; border-radius: 12px; border: 0; background: linear-gradient(135deg, #b88b3a, #e2c27a); color: #111; font-weight: 800; font-size: 15px; cursor: pointer; }
-    .result { display: none; margin-top: 20px; border: 1px solid var(--gold); border-radius: 16px; padding: 22px; background: linear-gradient(180deg, #161822 0%, #0d0f16 100%); }
-    .result.ssr { border-color: var(--crimson); box-shadow: 0 0 28px rgba(201, 59, 75, 0.25); }
-    .badge { display: inline-block; padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 800; background: #262938; color: var(--gold); }
-    .result.ssr .badge { background: var(--crimson); color: #fff; }
-    .oracle { font-size: 17px; font-weight: 700; margin: 14px 0 12px; line-height: 1.55; }
-    .meta { color: var(--muted); font-size: 13px; line-height: 1.7; }
-    .rx-box { margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--line); }
-    .rx-title { font-size: 12px; color: var(--gold); font-weight: 700; margin-bottom: 10px; }
-    .rx-links { display: flex; flex-wrap: wrap; gap: 8px; }
-    .rx-btn { display: inline-block; padding: 9px 13px; border-radius: 10px; background: #1b1f2d; border: 1px solid #3a4058; color: #f3f5fb; text-decoration: none; font-size: 13px; font-weight: 600; }
-    .rx-btn:hover { border-color: var(--gold); background: #252b3e; }
+<머리>
+  <!-- 카톡 공유용 명찰 세트 -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="2027 정미년 신년운세 · 비인강 점술 판독기" />
+  <meta property="og:description" content="휴지 한 바퀴로 보는 B급 점괘 판독. 오늘의 행운템과 처방전까지!" />
+  <meta property="og:image" content="https://batifl.github.io/og-image.png" />
+  <meta property="og:url" content="https://batifl.github.io/" />
+ <meta charset=>UTF-8" />
+ <meta 이름="viewport" 콘텐츠="width=장치 너비, 초기 규모=1.0" />
+ <title>2027 정미년 신년운세 · 비인강 점술 판독기</title>
+ <스타일>
+ 루트 {
+ --bg: #08090d; --card: #11131b; --line: #282c3d;
+ --gold: #d9b66a; --crimson: #c93b4b; --text: #eceef4; --muted: #98a0b5;
+ --accent: #5b8cff;
+ }
+ * { 박스-sizing: 테두리-박스; }
+ 본문 {
+ 여백: 0; 글꼴 패밀리: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+ 배경: 방사형 gradient(위쪽 circle, #171a260 0%, var(--bg) 65%);
+ 색상: var(--텍스트); 최소 높이: 100vh; 패딩: 28 px 16 px 60 px;
+ }
+ .wrap {최대 너비: 720 px; 여백: 0 auto; }
+ .eyebrow {
+ 색상: var(--accent); 글꼴 크기: 14 px; 글꼴 무게: 700;
+ 문자 spacing: 0.06em; 여백 하단: 8개의 px; 공백: nowrap;
+ }
+ h1 { 여백: 0 0 6 px; 글꼴 크기: 26 px; 색상: var(--gold); 줄 높이: 1.25; }
+ .sub {색상: var(--muted); 글꼴 크기: 14px; 여백 하단: 8px; }
+ .방법 {색상: var(--muted); 글꼴 크기: 12 px; 줄 높이: 1.55; 여백 하단: 22 px; }
+ .패널 {배경: var(--카드); 테두리: 1 px 솔리드 var(--선); 테두리-radius: 14 px; 패딩: 18 px; 여백-하단: 14 px; }
+ .단계 title { 글꼴 크기}: 13 px; 색상: var(--gold); 글꼴 무게: 700; 여백 하단: 10 px; }
+ .opts {디스플레이: 플렉스; 플렉스 wrap: 랩; 갭: 8 px; }
+ button.opt { background: #171a24; 색상: var(--text); 테두리: 1 px 솔리드 var(--line); 테두리-radius: 999 px; 패딩: 8 px 13 px; 글꼴 크기: 13 px; 커서: 포인터; }
+ button.opt.active {경계 색상: var(--gold); 배경: rgba(217, 182, 106, 0.16); 색상: #ff3d1; }
+ .run-btn {폭: 100%; 패딩: 14 px; 경계 radius: 12 px; 경계: 0; 배경: 선형 gradient(135 deg, #b88b3a, #e2c27a); 색상: #111; 글꼴 무게: 800; 글꼴 크기: 15 px; 커서: 포인터; }
+ .result {표시 없음; 여백 상단: 20 px; 테두리: 1 px 솔리드 var(--골드); 테두리-radius: 16 px; 패딩: 22 px; 배경: 선형 gradient(180 deg, #161822 0%, #0d0f16 100%); }
+ .result.ssr {경계 색상: var(--crimson); 박스 shadow: 0 0 28 px rgba(201, 59, 75, 0.25); }
+ .badge {디스플레이: 인라인 블록; 패딩: px 10개 px 4개; 테두리 radius: px 6개; 글꼴 크기: 12개 px; 글꼴 무게: 800개; 배경: #262938; 색상: var(--gold); }
+ .result.ssr .badge {배경: var(--crimson); 색상: #ff; }
+ .oracle { 글꼴 크기: 17 px; 글꼴 무게: 700; 여백: 14 px 0 12 px; 줄 높이: 1.55; }
+ .meta {색상: var(--muted); 글꼴 크기: 13px; 줄 높이: 1.7; }
+ .rx 박스 {마진탑}: 16개의 px; 패딩탑: 14개의 px; 보더탑: 1개의 px 대시 바(--선); }
+ .rx-title { 글꼴 크기: 12px; 색상: var(--gold); 글꼴 무게: 700; 여백 하단: 10px; }
+ .rx-links {디스플레이: 플렉스; 플렉스-wrap: 랩; 갭: 8 px; }
+ .rx-BTN { 디스플레이: 인라인 블록; 패딩: 9 px 13 px; 경계 radius: 10 px; 배경: #1b1f2d; 경계: 1 px 솔리드 #3a4058; 색상: #f3f5fb; 텍스트 장식: 없음; 글꼴 크기: 13 px; 글꼴 무게: 600; }
+ .rx-btn: hover {경계색: var(--gold); 배경: #252b3e; }
     .disclosure { margin-top: 12px; font-size: 11px; color: var(--muted); line-height: 1.5; }
   </style>
 </head>
@@ -177,59 +183,59 @@
       },
       F: {
         badge: '[F] 수몰의 징조',
-        message: '“내면의 습도가 너무 높다. 억지로 애써봤자 휴지처럼 흐물흐물해지는 날이니, 중요한 결정은 내일로 미루고 오늘은 그냥 멍 때리며 건조의 시간을 가져라.”',
-        items: ['습기 강탈 제습기', '홍수 대비 대용량 휴지', '감성 화력 벽난로히터', '속 데우는 생강차', '즉각 건조 전기난로'],
-        taboos: ['오늘 안에 인생 계획 세우기', '찬바람 맞으며 아이스 아메리카노 원샷'],
-        links: [
-          { label: '습기 강탈 🏜️', url: 'https://link.coupang.com/a/jW3bTRQ34u' },
-          { label: '대홍수 대비 🧻', url: 'https://link.coupang.com/a/jW3f0FGig8' },
-          { label: '감성 화력 🕯️', url: 'https://link.coupang.com/a/jW3luzCU5k' },
+ message: '“내면의 습도가 너무 높다. 억지로 애써봤자 휴지처럼 흐물흐물해지는 날이니, 중요한 결정은 내일로 미루고 오늘은 그냥 멍 때리며 건조의 시간을 가져라.”',
+ items: ['습기 강탈 제습기', '홍수 대비 대용량 휴지', '감성 화력 벽난로히터', '속 데우는 생강차', '즉각 건조 전기난로'],
+ taboos: ['오늘 안에 인생 계획 세우기', '찬바람 맞으며 아이스 아메리카노 원샷'],
+ 링크: [
+ { 레이블: '습기 강탈 🏜️', URL: 'https://link.coupang.com/a/jW3bTRQ34u' ',
+ { 레이블: '대홍수 대비 🧻', URL: 'https://link.coupang.com/a/jW3f0FGig8' ',
+ { 레이블: '감성 화력 🕯️', URL: 'https://link.coupang.com/a/jW3luzCU5k' ',
           { label: '해동 부적 🫚', url: 'https://link.coupang.com/a/jW3r2zWRQy' },
           { label: '즉각 건조 ☀️', url: 'https://link.coupang.com/a/jW3zjcI3wG' }
         ]
       }
-    };
+ }
 
-    const omens = {
-      '까마귀': '노을빛 전령이 떴다. 남들이 무서워하는 선택지가 오히려 네 편이 된다.',
-      '고양이': '도도한 경계선. 다가오는 참견은 꼬리로 쳐내고 혼자만의 영역을 사수하라.',
-      '뱀': '허물 벗기의 상. 오래된 습관 하나가 껍질처럼 떨어져 나간다.',
-      '애호박': '생존과 수확의 기운. 작은 싹을 방치하지 말 것.',
-      '버섯': '어둠 속에서 불쑥 자라난 변수. 출처 불명의 제안은 한 번 더 의심하라.',
-      '열쇠': '잠긴 문이 열린다. 다만 그 문이 네가 원하던 방인지는 장담 못 한다.',
-      '숟가락': '휘어진 도구. 정공법 대신 비틀린 우회로가 오늘의 해답이다.',
-      '없음': '무형(無形)의 여백. 억지로 뜻을 끼워 맞추지 말고 오늘은 비워둬라.'
-    };
-    const shapeToTier = { '원통': 'R', '너덜': 'N', '잔류': 'C', '수몰': 'F' };
+ constomen = {
+ '까마귀': '노을빛 전령이 떴다. 남들이 무서워하는 선택지가 오히려 네 편이 된다.',
+ '고양이': '도도한 경계선. 다가오는 참견은 꼬리로 쳐내고 혼자만의 영역을 사수하라.',
+ '뱀': '허물 벗기의 상. 오래된 습관 하나가 껍질처럼 떨어져 나간다.',
+ '애호박': '생존과 수확의 기운. 작은 싹을 방치하지 말 것.',
+ '버섯': '어둠 속에서 불쑥 자라난 변수. 출처 불명의 제안은 한 번 더 의심하라.',
+ '열쇠': '잠긴 문이 열린다. 다만 그 문이 네가 원하던 방인지는 장담 못 한다.',
+ '숟가락': '휘어진 도구. 정공법 대신 비틀린 우회로가 오늘의 해답이다.',
+ '없음': '무형(無形)의 여백. 억지로 뜻을 끼워 맞추지 말고 오늘은 비워둬라.'
+ }
+ const shapeToTier = { '원통': 'R', '너덜': 'N', '잔류': 'C', '수몰': 'F' };
 
-    document.querySelectorAll('.opts').forEach(g => {
-      g.addEventListener('click', e => {
-        if (!e.target.classList.contains('opt')) return;
-        g.querySelectorAll('.opt').forEach(b => b.classList.remove('active'));
-        e.target.classList.add('active');
-      });
-    });
-    const pick = id => document.querySelector(`#${id} .opt.active`).dataset.v;
+ 문서.쿼리SelectorAll(.opts').각각에 대해 (g => {
+ g.addEventListener('클릭', e => {
+ (!e.target.classList.contains('opt')가 반환되는 경우;
+ g.querySelectorAll('opt').각각에 대해 (b => b.classList.remove('active');
+ e.target.classList.add('활성');
+ });
+ });
+ const pick = id => 문서.querySelector('#${id} .opt.active').데이터셋.v;
 
-    document.getElementById('run').addEventListener('click', () => {
-      const side = pick('g-side'), shape = pick('g-shape'), special = pick('g-special'), omen = pick('g-omen');
-      const key = special === '코피' ? 'SSR' : special === '콧털' ? 'SR' : shapeToTier[shape];
-      const o = ORACLES[key];
+ document.getElementById('실행').addEventListener('클릭', () => {
+ 'const side = pick ('g-side'), 모양 = pick ('g-shape', 특수 = pick ('g-special'), 징조 = pick ('g-omen');
+ const key = 특수 === '코피' ? 'SSR' : 특수 === '콧털' ? 'SR' : shapeToTier [shape];
+ consto = ORACLES [키];
 
-      const res = document.getElementById('result');
-      res.classList.toggle('ssr', key === 'SSR');
-      document.getElementById('badge').textContent = o.badge;
-      document.getElementById('oracle').textContent = o.message;
-      document.getElementById('meta').innerHTML =
-        `<strong>궤적:</strong> ${side} · <strong>지형:</strong> ${shape}<br>` +
-        `<strong>영물 투시 (${omen}):</strong> ${omens[omen]}<br>` +
-        `<strong>행운템:</strong> ${o.items.join(', ')}<br>` +
-        `<strong>금기:</strong> ${o.taboos.join(' / ')}`;
-      document.getElementById('rx-links').innerHTML = o.links.map(l =>
-        `<a class="rx-btn" href="${l.url}" target="_blank" rel="nofollow sponsored noopener">${l.label}</a>`
-      ).join('');
-      res.style.display = 'block';
-    });
-  </script>
+ constres = document.getElementById('결과');
+ res.classList.toggle('ssr', 키 === 'SSR');
+ document.getElementById('badge').텍스트 내용 = o. badge;
+ document.getElementById('oracle').텍스트 내용 = o. message;
+ document.getElementById('메타').내부 HTML =
+ '<strong>궤적:/<strong>${side} · <strong>지형:/<strong>${shape}<br>' +
+ '<strong>영물 투시 (${omen})://strong> ${omens[omen]}<br> +
+ '<strong>행운템://strong> ${o.items.join(, ')}<br>' +
+ '<strong>금기://strong> ${o.tabouss. join(' / ')};
+ document.getElementById('rx-links').innerHTML = o.links.map(l =>
+ '<a class="rx-btn" href="${l.url}" target="_blank" rel="nofollow 스폰서 노오프너">${l.label}/<a>'
+ ). join('');
+ res.style.display = '차단';
+ });
+ </script>
 </body>
 </html>
