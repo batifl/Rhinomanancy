@@ -10,7 +10,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>비인강 점술(鼻腔占卜) 판독기 — 2027</title>
+2027</title>
   <style>
     :root {
       --bg: #08090d; --card: #11131b; --line: #282c3d;
@@ -47,9 +47,6 @@
 </head>
 <body>
   <div class="wrap">
-    <h1>비인강 점술(鼻腔占卜) 판독기</h1>
-    <div class="sub">회전 궤적 · 휴지 지형 · 특이사항 · 영물 형상 투시</div>
-
     <div class="panel">
       <div class="step-title">1. 콧구멍 &amp; 회전</div>
       <div class="opts" id="g-side">
