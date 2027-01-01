@@ -10,7 +10,6 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-2027</title>
   <style>
     :root {
       --bg: #08090d; --card: #11131b; --line: #282c3d;
