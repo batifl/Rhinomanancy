@@ -1,19 +1,14 @@
-<div class="eyebrow" style="color:#5b8cff; font-size:15px; font-weight:700; letter-spacing:0.06em; margin-bottom:10px;">
-  2027 정미년 신년운세
-</div>
-<h1>비인강 점술(鼻腔占卜) 판독기</h1>
-<div class="sub">회전 궤적 · 휴지 지형 · 특이사항 · 영물 형상 투시</div>
-<div class="how-to" style="font-size:12px; color:#98a0b5; line-height:1.55; margin:-14px 0 22px;">
-  점보는 법: 휴지 끝을 말아 콧속에 살짝 돌린 뒤 꺼내어 모양·특이사항을 보고 아래 4단계를 고르세요.
-</div>
+<!DOCTYPE html>
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 정미년 신년운세 · 비인강 점술 판독기</title>
   <style>
     :root {
       --bg: #08090d; --card: #11131b; --line: #282c3d;
       --gold: #d9b66a; --crimson: #c93b4b; --text: #eceef4; --muted: #98a0b5;
+      --accent: #5b8cff;
     }
     * { box-sizing: border-box; }
     body {
@@ -22,8 +17,13 @@
       color: var(--text); min-height: 100vh; padding: 28px 16px 60px;
     }
     .wrap { max-width: 720px; margin: 0 auto; }
-    h1 { margin: 0 0 6px; font-size: 26px; color: var(--gold); }
-    .sub { color: var(--muted); font-size: 14px; margin-bottom: 24px; }
+    .eyebrow {
+      color: var(--accent); font-size: 14px; font-weight: 700;
+      letter-spacing: 0.06em; margin-bottom: 8px; white-space: nowrap;
+    }
+    h1 { margin: 0 0 6px; font-size: 26px; color: var(--gold); line-height: 1.25; }
+    .sub { color: var(--muted); font-size: 14px; margin-bottom: 8px; }
+    .how-to { color: var(--muted); font-size: 12px; line-height: 1.55; margin-bottom: 22px; }
     .panel { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; margin-bottom: 14px; }
     .step-title { font-size: 13px; color: var(--gold); font-weight: 700; margin-bottom: 10px; }
     .opts { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -46,6 +46,11 @@
 </head>
 <body>
   <div class="wrap">
+    <div class="eyebrow">2027 정미년 신년운세</div>
+    <h1>비인강 점술(鼻腔占卜) 판독기</h1>
+    <div class="sub">회전 궤적 · 휴지 지형 · 특이사항 · 영물 형상 투시</div>
+    <div class="how-to">점보는 법: 휴지 끝을 말아 콧속에 살짝 돌린 뒤 꺼내어 모양·특이사항을 보고 아래 4단계를 고르세요.</div>
+
     <div class="panel">
       <div class="step-title">1. 콧구멍 &amp; 회전</div>
       <div class="opts" id="g-side">
@@ -112,7 +117,7 @@
         taboos: ['인위적으로 코 더 후비기', '재채기 참다가 폭발하기'],
         links: [
           { label: '점막 구원 💧', url: 'https://link.coupang.com/a/jW1l74E9tc' },
-          { label: '전해질 수혈 ⚡', url: 'https://link.coupang.com/a/jW33wlZDCS' },
+          { label: '생명수 수혈 ⚡', url: 'https://link.coupang.com/a/jW33wlZDCS' },
           { label: '허리 지짐 🔥', url: 'https://link.coupang.com/a/jW3T7cFkUS' },
           { label: '휴대용 결계 ♨️', url: 'https://link.coupang.com/a/jW3M5UvLQO' },
           { label: '동굴 사수 ⛺', url: 'https://link.coupang.com/a/jW3Qot3kPY' }
@@ -126,8 +131,8 @@
         links: [
           { label: '업보 봉인 🗑️', url: 'https://link.coupang.com/a/jW18YPX9WK' },
           { label: '잔재 회수 🧻', url: 'https://link.coupang.com/a/jW2eaEx41I' },
-          { label: '흑역사 흡입 🌪️', url: 'https://link.coupang.com/a/jW2hOR1AhE' },
-          { label: '단두대 ✂️', url: 'https://link.coupang.com/a/jW2kgJZm3M' },
+          { label: '흑역사 소멸 🌪️', url: 'https://link.coupang.com/a/jW2hOR1AhE' },
+          { label: '흑막 단두대 ✂️', url: 'https://link.coupang.com/a/jW2kgJZm3M' },
           { label: '냉각 결계 ❄️', url: 'https://link.coupang.com/a/jW2l19dCpw' }
         ]
       },
@@ -150,10 +155,10 @@
         items: ['갈라짐 방지 수분크림', '말소리 차단 이어폰', '침묵의 마스크팩', '손가락 진정 핸드크림', '전신 보호 바디크림'],
         taboos: ['단톡방에 급발진 발언', '지각 변명 길게 늘여 쓰기'],
         links: [
-          { label: '갈라짐 방어 수분크림 🧴', url: 'https://link.coupang.com/a/jW2EVs0hSC' },
+          { label: '분열 방지 🧴', url: 'https://link.coupang.com/a/jW2EVs0hSC' },
           { label: '소음 차단 🎧', url: 'https://link.coupang.com/a/jW2JgxOKbc' },
           { label: '강제 묵언 🎭', url: 'https://link.coupang.com/a/jW2K0dc3ky' },
-          { label: '오타 방지 ✋', url: 'https://link.coupang.com/a/jW2MOMP5sO' },
+          { label: '억까 방지 ✋', url: 'https://link.coupang.com/a/jW2MOMP5sO' },
           { label: '최소한의 방어막 🛡️', url: 'https://link.coupang.com/a/jW2QnYoQ0W' }
         ]
       },
@@ -163,7 +168,7 @@
         items: ['잔털 소탕 코털제거기', '진실 비추는 탁상 거울', '생명 연장 보조배터리', '야생 조리용 가스버너', '영역 사수 방묘문'],
         taboos: ['퇴근 직전 임시저장 안 누르기', '버스/지하철에서 이어폰 한쪽 빼놓기'],
         links: [
-          { label: '잔털 소탕 코털제거기 ⚙️', url: 'https://link.coupang.com/a/jW2TGcSXnw' },
+          { label: '잔털 소탕 ⚙️', url: 'https://link.coupang.com/a/jW2TGcSXnw' },
           { label: '양심 직시 🪞', url: 'https://link.coupang.com/a/jW2Xkb8ST6' },
           { label: '방전 방지 🔋', url: 'https://link.coupang.com/a/jW20PxcxIO' },
           { label: '야생 화력 🔥', url: 'https://link.coupang.com/a/jW286Old12' },
