@@ -1,4 +1,6 @@
 <html>
+<meta property="og:image" content="https://batifl.github.io/Rhinomanancy/og-image.png" />
+<meta property="og:url" content="https://batifl.github.io/Rhinomanancy/" />
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
