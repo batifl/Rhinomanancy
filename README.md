@@ -1,12 +1,13 @@
 <html>
-<html lang="ko">
-<머리>
-  <!-- 카톡 공유용 명찰 세트 -->
+
   <meta property="og:type" content="website" />
   <meta property="og:title" content="2027 정미년 신년운세 · 비인강 점술 판독기" />
   <meta property="og:description" content="휴지 한 바퀴로 보는 B급 점괘 판독. 오늘의 행운템과 처방전까지!" />
   <meta property="og:image" content="https://batifl.github.io/og-image.png" />
   <meta property="og:url" content="https://batifl.github.io/" />
+
+<html lang="ko">
+<머리>
  <meta charset=>UTF-8" />
  <meta 이름="viewport" 콘텐츠="width=장치 너비, 초기 규모=1.0" />
  <title>2027 정미년 신년운세 · 비인강 점술 판독기</title>
@@ -183,41 +184,41 @@
       },
       F: {
         badge: '[F] 수몰의 징조',
- message: '“내면의 습도가 너무 높다. 억지로 애써봤자 휴지처럼 흐물흐물해지는 날이니, 중요한 결정은 내일로 미루고 오늘은 그냥 멍 때리며 건조의 시간을 가져라.”',
- items: ['습기 강탈 제습기', '홍수 대비 대용량 휴지', '감성 화력 벽난로히터', '속 데우는 생강차', '즉각 건조 전기난로'],
- taboos: ['오늘 안에 인생 계획 세우기', '찬바람 맞으며 아이스 아메리카노 원샷'],
- 링크: [
- { 레이블: '습기 강탈 🏜️', URL: 'https://link.coupang.com/a/jW3bTRQ34u' ',
- { 레이블: '대홍수 대비 🧻', URL: 'https://link.coupang.com/a/jW3f0FGig8' ',
- { 레이블: '감성 화력 🕯️', URL: 'https://link.coupang.com/a/jW3luzCU5k' ',
+        message: '“내면의 습도가 너무 높다. 억지로 애써봤자 휴지처럼 흐물흐물해지는 날이니, 중요한 결정은 내일로 미루고 오늘은 그냥 멍 때리며 건조의 시간을 가져라.”',
+        items: ['습기 강탈 제습기', '홍수 대비 대용량 휴지', '감성 화력 벽난로히터', '속 데우는 생강차', '즉각 건조 전기난로'],
+        taboos: ['오늘 안에 인생 계획 세우기', '찬바람 맞으며 아이스 아메리카노 원샷'],
+        links: [
+          { label: '습기 강탈 🏜️', url: 'https://link.coupang.com/a/jW3bTRQ34u' },
+          { label: '대홍수 대비 🧻', url: 'https://link.coupang.com/a/jW3f0FGig8' },
+          { label: '감성 화력 🕯️', url: 'https://link.coupang.com/a/jW3luzCU5k' },
           { label: '해동 부적 🫚', url: 'https://link.coupang.com/a/jW3r2zWRQy' },
           { label: '즉각 건조 ☀️', url: 'https://link.coupang.com/a/jW3zjcI3wG' }
         ]
       }
- }
+    };
 
- constomen = {
- '까마귀': '노을빛 전령이 떴다. 남들이 무서워하는 선택지가 오히려 네 편이 된다.',
- '고양이': '도도한 경계선. 다가오는 참견은 꼬리로 쳐내고 혼자만의 영역을 사수하라.',
- '뱀': '허물 벗기의 상. 오래된 습관 하나가 껍질처럼 떨어져 나간다.',
- '애호박': '생존과 수확의 기운. 작은 싹을 방치하지 말 것.',
- '버섯': '어둠 속에서 불쑥 자라난 변수. 출처 불명의 제안은 한 번 더 의심하라.',
- '열쇠': '잠긴 문이 열린다. 다만 그 문이 네가 원하던 방인지는 장담 못 한다.',
- '숟가락': '휘어진 도구. 정공법 대신 비틀린 우회로가 오늘의 해답이다.',
- '없음': '무형(無形)의 여백. 억지로 뜻을 끼워 맞추지 말고 오늘은 비워둬라.'
- }
- const shapeToTier = { '원통': 'R', '너덜': 'N', '잔류': 'C', '수몰': 'F' };
+    const omens = {
+      '까마귀': '노을빛 전령이 떴다. 남들이 무서워하는 선택지가 오히려 네 편이 된다.',
+      '고양이': '도도한 경계선. 다가오는 참견은 꼬리로 쳐내고 혼자만의 영역을 사수하라.',
+      '뱀': '허물 벗기의 상. 오래된 습관 하나가 껍질처럼 떨어져 나간다.',
+      '애호박': '생존과 수확의 기운. 작은 싹을 방치하지 말 것.',
+      '버섯': '어둠 속에서 불쑥 자라난 변수. 출처 불명의 제안은 한 번 더 의심하라.',
+      '열쇠': '잠긴 문이 열린다. 다만 그 문이 네가 원하던 방인지는 장담 못 한다.',
+      '숟가락': '휘어진 도구. 정공법 대신 비틀린 우회로가 오늘의 해답이다.',
+      '없음': '무형(無形)의 여백. 억지로 뜻을 끼워 맞추지 말고 오늘은 비워둬라.'
+    };
+    const shapeToTier = { '원통': 'R', '너덜': 'N', '잔류': 'C', '수몰': 'F' };
 
- 문서.쿼리SelectorAll(.opts').각각에 대해 (g => {
- g.addEventListener('클릭', e => {
- (!e.target.classList.contains('opt')가 반환되는 경우;
- g.querySelectorAll('opt').각각에 대해 (b => b.classList.remove('active');
- e.target.classList.add('활성');
- });
- });
- const pick = id => 문서.querySelector('#${id} .opt.active').데이터셋.v;
+    document.querySelectorAll('.opts').forEach(g => {
+      g.addEventListener('click', e => {
+        if (!e.target.classList.contains('opt')) return;
+        g.querySelectorAll('.opt').forEach(b => b.classList.remove('active'));
+        e.target.classList.add('active');
+      });
+    });
+    const pick = id => document.querySelector(`#${id} .opt.active`).dataset.v;
 
- document.getElementById('실행').addEventListener('클릭', () => {
+    document.getElementById('run').addEventListener('click', () => {
  'const side = pick ('g-side'), 모양 = pick ('g-shape', 특수 = pick ('g-special'), 징조 = pick ('g-omen');
  const key = 특수 === '코피' ? 'SSR' : 특수 === '콧털' ? 'SR' : shapeToTier [shape];
  consto = ORACLES [키];
