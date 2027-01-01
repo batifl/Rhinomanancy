@@ -1,11 +1,4 @@
 <html>
-
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="2027 정미년 신년운세 · 비인강 점술 판독기" />
-  <meta property="og:description" content="휴지 한 바퀴로 보는 B급 점괘 판독. 오늘의 행운템과 처방전까지!" />
-  <meta property="og:image" content="https://batifl.github.io/og-image.png" />
-  <meta property="og:url" content="https://batifl.github.io/" />
-
 <html lang="ko">
 <머리>
  <meta charset=>UTF-8" />
