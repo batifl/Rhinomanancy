@@ -1,46 +1,46 @@
 <html>
 <html lang="ko">
-<머리>
- <meta charset=>UTF-8" />
- <meta 이름="viewport" 콘텐츠="width=장치 너비, 초기 규모=1.0" />
- <title>2027 정미년 신년운세 · 비인강 점술 판독기</title>
- <스타일>
- 루트 {
- --bg: #08090d; --card: #11131b; --line: #282c3d;
- --gold: #d9b66a; --crimson: #c93b4b; --text: #eceef4; --muted: #98a0b5;
- --accent: #5b8cff;
- }
- * { 박스-sizing: 테두리-박스; }
- 본문 {
- 여백: 0; 글꼴 패밀리: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
- 배경: 방사형 gradient(위쪽 circle, #171a260 0%, var(--bg) 65%);
- 색상: var(--텍스트); 최소 높이: 100vh; 패딩: 28 px 16 px 60 px;
- }
- .wrap {최대 너비: 720 px; 여백: 0 auto; }
- .eyebrow {
- 색상: var(--accent); 글꼴 크기: 14 px; 글꼴 무게: 700;
- 문자 spacing: 0.06em; 여백 하단: 8개의 px; 공백: nowrap;
- }
- h1 { 여백: 0 0 6 px; 글꼴 크기: 26 px; 색상: var(--gold); 줄 높이: 1.25; }
- .sub {색상: var(--muted); 글꼴 크기: 14px; 여백 하단: 8px; }
- .방법 {색상: var(--muted); 글꼴 크기: 12 px; 줄 높이: 1.55; 여백 하단: 22 px; }
- .패널 {배경: var(--카드); 테두리: 1 px 솔리드 var(--선); 테두리-radius: 14 px; 패딩: 18 px; 여백-하단: 14 px; }
- .단계 title { 글꼴 크기}: 13 px; 색상: var(--gold); 글꼴 무게: 700; 여백 하단: 10 px; }
- .opts {디스플레이: 플렉스; 플렉스 wrap: 랩; 갭: 8 px; }
- button.opt { background: #171a24; 색상: var(--text); 테두리: 1 px 솔리드 var(--line); 테두리-radius: 999 px; 패딩: 8 px 13 px; 글꼴 크기: 13 px; 커서: 포인터; }
- button.opt.active {경계 색상: var(--gold); 배경: rgba(217, 182, 106, 0.16); 색상: #ff3d1; }
- .run-btn {폭: 100%; 패딩: 14 px; 경계 radius: 12 px; 경계: 0; 배경: 선형 gradient(135 deg, #b88b3a, #e2c27a); 색상: #111; 글꼴 무게: 800; 글꼴 크기: 15 px; 커서: 포인터; }
- .result {표시 없음; 여백 상단: 20 px; 테두리: 1 px 솔리드 var(--골드); 테두리-radius: 16 px; 패딩: 22 px; 배경: 선형 gradient(180 deg, #161822 0%, #0d0f16 100%); }
- .result.ssr {경계 색상: var(--crimson); 박스 shadow: 0 0 28 px rgba(201, 59, 75, 0.25); }
- .badge {디스플레이: 인라인 블록; 패딩: px 10개 px 4개; 테두리 radius: px 6개; 글꼴 크기: 12개 px; 글꼴 무게: 800개; 배경: #262938; 색상: var(--gold); }
- .result.ssr .badge {배경: var(--crimson); 색상: #ff; }
- .oracle { 글꼴 크기: 17 px; 글꼴 무게: 700; 여백: 14 px 0 12 px; 줄 높이: 1.55; }
- .meta {색상: var(--muted); 글꼴 크기: 13px; 줄 높이: 1.7; }
- .rx 박스 {마진탑}: 16개의 px; 패딩탑: 14개의 px; 보더탑: 1개의 px 대시 바(--선); }
- .rx-title { 글꼴 크기: 12px; 색상: var(--gold); 글꼴 무게: 700; 여백 하단: 10px; }
- .rx-links {디스플레이: 플렉스; 플렉스-wrap: 랩; 갭: 8 px; }
- .rx-BTN { 디스플레이: 인라인 블록; 패딩: 9 px 13 px; 경계 radius: 10 px; 배경: #1b1f2d; 경계: 1 px 솔리드 #3a4058; 색상: #f3f5fb; 텍스트 장식: 없음; 글꼴 크기: 13 px; 글꼴 무게: 600; }
- .rx-btn: hover {경계색: var(--gold); 배경: #252b3e; }
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 정미년 신년운세 · 비인강 점술 판독기</title>
+  <style>
+    :root {
+      --bg: #08090d; --card: #11131b; --line: #282c3d;
+      --gold: #d9b66a; --crimson: #c93b4b; --text: #eceef4; --muted: #98a0b5;
+      --accent: #5b8cff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+      background: radial-gradient(circle at top, #171a26 0%, var(--bg) 65%);
+      color: var(--text); min-height: 100vh; padding: 28px 16px 60px;
+    }
+    .wrap { max-width: 720px; margin: 0 auto; }
+    .eyebrow {
+      color: var(--accent); font-size: 14px; font-weight: 700;
+      letter-spacing: 0.06em; margin-bottom: 8px; white-space: nowrap;
+    }
+    h1 { margin: 0 0 6px; font-size: 26px; color: var(--gold); line-height: 1.25; }
+    .sub { color: var(--muted); font-size: 14px; margin-bottom: 8px; }
+    .how-to { color: var(--muted); font-size: 12px; line-height: 1.55; margin-bottom: 22px; }
+    .panel { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; margin-bottom: 14px; }
+    .step-title { font-size: 13px; color: var(--gold); font-weight: 700; margin-bottom: 10px; }
+    .opts { display: flex; flex-wrap: wrap; gap: 8px; }
+    button.opt { background: #171a24; color: var(--text); border: 1px solid var(--line); border-radius: 999px; padding: 8px 13px; font-size: 13px; cursor: pointer; }
+    button.opt.active { border-color: var(--gold); background: rgba(217, 182, 106, 0.16); color: #fff3d1; }
+    .run-btn { width: 100%; padding: 14px; border-radius: 12px; border: 0; background: linear-gradient(135deg, #b88b3a, #e2c27a); color: #111; font-weight: 800; font-size: 15px; cursor: pointer; }
+    .result { display: none; margin-top: 20px; border: 1px solid var(--gold); border-radius: 16px; padding: 22px; background: linear-gradient(180deg, #161822 0%, #0d0f16 100%); }
+    .result.ssr { border-color: var(--crimson); box-shadow: 0 0 28px rgba(201, 59, 75, 0.25); }
+    .badge { display: inline-block; padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 800; background: #262938; color: var(--gold); }
+    .result.ssr .badge { background: var(--crimson); color: #fff; }
+    .oracle { font-size: 17px; font-weight: 700; margin: 14px 0 12px; line-height: 1.55; }
+    .meta { color: var(--muted); font-size: 13px; line-height: 1.7; }
+    .rx-box { margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--line); }
+    .rx-title { font-size: 12px; color: var(--gold); font-weight: 700; margin-bottom: 10px; }
+    .rx-links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .rx-btn { display: inline-block; padding: 9px 13px; border-radius: 10px; background: #1b1f2d; border: 1px solid #3a4058; color: #f3f5fb; text-decoration: none; font-size: 13px; font-weight: 600; }
+    .rx-btn:hover { border-color: var(--gold); background: #252b3e; }
     .disclosure { margin-top: 12px; font-size: 11px; color: var(--muted); line-height: 1.5; }
   </style>
 </head>
@@ -212,24 +212,24 @@
     const pick = id => document.querySelector(`#${id} .opt.active`).dataset.v;
 
     document.getElementById('run').addEventListener('click', () => {
- 'const side = pick ('g-side'), 모양 = pick ('g-shape', 특수 = pick ('g-special'), 징조 = pick ('g-omen');
- const key = 특수 === '코피' ? 'SSR' : 특수 === '콧털' ? 'SR' : shapeToTier [shape];
- consto = ORACLES [키];
+      const side = pick('g-side'), shape = pick('g-shape'), special = pick('g-special'), omen = pick('g-omen');
+      const key = special === '코피' ? 'SSR' : special === '콧털' ? 'SR' : shapeToTier[shape];
+      const o = ORACLES[key];
 
- constres = document.getElementById('결과');
- res.classList.toggle('ssr', 키 === 'SSR');
- document.getElementById('badge').텍스트 내용 = o. badge;
- document.getElementById('oracle').텍스트 내용 = o. message;
- document.getElementById('메타').내부 HTML =
- '<strong>궤적:/<strong>${side} · <strong>지형:/<strong>${shape}<br>' +
- '<strong>영물 투시 (${omen})://strong> ${omens[omen]}<br> +
- '<strong>행운템://strong> ${o.items.join(, ')}<br>' +
- '<strong>금기://strong> ${o.tabouss. join(' / ')};
- document.getElementById('rx-links').innerHTML = o.links.map(l =>
- '<a class="rx-btn" href="${l.url}" target="_blank" rel="nofollow 스폰서 노오프너">${l.label}/<a>'
- ). join('');
- res.style.display = '차단';
- });
- </script>
+      const res = document.getElementById('result');
+      res.classList.toggle('ssr', key === 'SSR');
+      document.getElementById('badge').textContent = o.badge;
+      document.getElementById('oracle').textContent = o.message;
+      document.getElementById('meta').innerHTML =
+        `<strong>궤적:</strong> ${side} · <strong>지형:</strong> ${shape}<br>` +
+        `<strong>영물 투시 (${omen}):</strong> ${omens[omen]}<br>` +
+        `<strong>행운템:</strong> ${o.items.join(', ')}<br>` +
+        `<strong>금기:</strong> ${o.taboos.join(' / ')}`;
+      document.getElementById('rx-links').innerHTML = o.links.map(l =>
+        `<a class="rx-btn" href="${l.url}" target="_blank" rel="nofollow sponsored noopener">${l.label}</a>`
+      ).join('');
+      res.style.display = 'block';
+    });
+  </script>
 </body>
 </html>
